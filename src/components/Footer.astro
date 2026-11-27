@@ -1,0 +1,33 @@
+---
+import { yeshiva } from '../data/content';
+---
+
+<footer>
+  <div class="container">
+    <p><strong style="color: var(--gold);">{yeshiva.fullName}</strong></p>
+    <p>{yeshiva.location} · {yeshiva.region} · בראשות {yeshiva.roshYeshiva}</p>
+    <p>© 2026 כל הזכויות שמורות</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--navy-deep);
+    color: var(--gold-soft);
+    padding-block: 3rem 6rem;
+    text-align: center;
+  }
+  @media (min-width: 720px) {
+    footer {
+      padding-block: 3rem 3rem;
+    }
+  }
+  footer p {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+  footer p:last-child {
+    color: rgba(212, 180, 131, 0.5);
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import { pillars } from '../data/content';
+---
+
+<section class="pillars" id="pillars">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{pillars.eyebrow}</span>
+      <h2>{pillars.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{pillars.lead}</p>
+    </div>
+
+    <div class="pillars-grid">
+      {pillars.items.map((p) => (
+        <article class="pillar reveal">
+          <div class="pillar-num">{p.num}</div>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pillars {
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%);
+  }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+  @media (min-width: 600px) {
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 960px) {
+    .pillars-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .pillar {
+    background: var(--paper);
+    padding: 2rem 1.75rem;
+    border-radius: 10px;
+    border-top: 3px solid var(--gold);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+  .pillar-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .pillar h3 {
+    font-size: 1.15rem;
+    color: var(--navy-deep);
+  }
+  .pillar p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+</style>

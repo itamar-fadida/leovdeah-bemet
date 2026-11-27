@@ -1,0 +1,157 @@
+---
+import { contact, yeshiva, whatsappLink, telLink, emailLink } from '../data/content';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+---
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{contact.eyebrow}</span>
+      <h2>{contact.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{contact.lead}</p>
+    </div>
+
+    <div class="contact-grid">
+      <a href={telLink} class="contact-card reveal">
+        <div class="contact-icon"><Phone size={24} strokeWidth={1.9} aria-hidden="true" /></div>
+        <h3>חיוג ישיר</h3>
+        <div class="contact-value">{yeshiva.phone}</div>
+      </a>
+      <a href={whatsappLink} target="_blank" rel="noopener" class="contact-card reveal">
+        <div class="contact-icon"><MessageCircle size={24} strokeWidth={1.9} aria-hidden="true" /></div>
+        <h3>וואטסאפ</h3>
+        <div class="contact-value">שיחה מיידית</div>
+      </a>
+      <a href={emailLink} class="contact-card reveal">
+        <div class="contact-icon"><Mail size={24} strokeWidth={1.9} aria-hidden="true" /></div>
+        <h3>אימייל</h3>
+        <div class="contact-value">{yeshiva.email}</div>
+      </a>
+    </div>
+
+    <div class="map-panel reveal">
+      <div class="map-copy">
+        <span class="map-kicker"><MapPin size={18} strokeWidth={2} aria-hidden="true" /> מיקום הישיבה</span>
+        <h3>{contact.map.label}</h3>
+        <p>היישוב נריה נמצא בגוש טלמונים, בסביבה תורנית ושקטה שמאפשרת שקיעה בלימוד ובבניין האישיות.</p>
+        <a href={contact.map.directionsUrl} target="_blank" rel="noopener" class="btn btn-secondary">
+          פתיחה במפות Google
+        </a>
+      </div>
+      <iframe
+        src={contact.map.embedUrl}
+        title="מפת מיקום הישיבה בישוב נריה"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--paper);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  @media (min-width: 720px) {
+    .contact-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .contact-card {
+    background: var(--paper-warm);
+    padding: 1.8rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid var(--border);
+  }
+  .contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1rem;
+    font-size: 1.2rem;
+  }
+  .contact-icon :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+  .contact-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--navy-deep);
+  }
+  .contact-value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.05rem;
+  }
+  .map-panel {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    align-items: stretch;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 860px) {
+    .map-panel {
+      grid-template-columns: 0.78fr 1.5fr;
+    }
+  }
+  .map-copy {
+    padding: clamp(1.5rem, 4vw, 2.4rem);
+  }
+  .map-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.85rem;
+    margin-bottom: 0.6rem;
+  }
+  .map-copy h3 {
+    font-size: 1.45rem;
+    margin-bottom: 0.7rem;
+  }
+  .map-copy p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+  .map-panel iframe {
+    width: 100%;
+    min-height: 420px;
+    height: 100%;
+    border: 0;
+  }
+  @media (max-width: 719px) {
+    .map-panel iframe {
+      min-height: 360px;
+    }
+  }
+</style>

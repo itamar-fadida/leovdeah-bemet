@@ -1,0 +1,104 @@
+---
+import { forWhom } from '../data/content';
+import { BookOpen, Flag, Flame } from 'lucide-react';
+
+const iconMap = {
+  flame: Flame,
+  flag: Flag,
+  book: BookOpen,
+};
+
+const cards = forWhom.cards.map((card) => ({
+  ...card,
+  Icon: iconMap[card.icon as keyof typeof iconMap] ?? BookOpen,
+}));
+---
+
+<section class="for-whom" id="for-whom">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{forWhom.eyebrow}</span>
+      <h2>{forWhom.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{forWhom.lead}</p>
+    </div>
+
+    <div class="qual-grid">
+      {cards.map((card) => (
+        <div class="qual-card reveal">
+          <div class="qual-icon">
+            <card.Icon size={30} strokeWidth={1.9} aria-hidden="true" />
+          </div>
+          <h3>{card.title}</h3>
+          <p>{card.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .for-whom {
+    background: var(--paper-warm);
+    position: relative;
+  }
+  .for-whom::before,
+  .for-whom::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 40px;
+  }
+  .for-whom::before {
+    top: 0;
+    background: linear-gradient(to bottom, var(--paper), transparent);
+  }
+  .for-whom::after {
+    bottom: 0;
+    background: linear-gradient(to top, var(--paper), transparent);
+  }
+  .qual-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 720px) {
+    .qual-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .qual-card {
+    background: var(--paper);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .qual-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .qual-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: var(--gold);
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.2);
+  }
+  .qual-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.7rem;
+  }
+  .qual-card p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+</style>

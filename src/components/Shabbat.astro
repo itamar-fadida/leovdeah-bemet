@@ -1,0 +1,165 @@
+---
+import { registrationUrl, shabbat, whatsappLink } from '../data/content';
+import { ArrowLeft, MessageCircle } from 'lucide-react';
+---
+
+<section class="shabbat" id="shabbat">
+  <div class="container">
+    <div class="shabbat-grid">
+      <div class="shabbat-copy reveal">
+        <span class="section-eyebrow">{shabbat.eyebrow}</span>
+        <h2>{shabbat.title}</h2>
+        <p class="shabbat-lead">{shabbat.lead}</p>
+        <ul class="shabbat-meta">
+          {shabbat.details.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+
+      <div class="registration-card reveal" aria-label="הרשמה והתעניינות">
+        <span class="registration-kicker">טופס הרשמה והתעניינות</span>
+        <h3>{shabbat.eyebrow}</h3>
+        <p>{shabbat.dateText}</p>
+        <div class="registration-actions">
+          <a href={registrationUrl} target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            <span>{shabbat.primaryCta}</span>
+            <ArrowLeft size={20} strokeWidth={2.2} aria-hidden="true" />
+          </a>
+          <a href={whatsappLink} target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+            <MessageCircle size={20} strokeWidth={2.1} aria-hidden="true" />
+            <span>{shabbat.secondaryCta}</span>
+          </a>
+        </div>
+        <p class="registration-note">הטופס נפתח בלשונית חדשה של Google Forms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .shabbat {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shabbat-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 880px) {
+    .shabbat-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .shabbat :global(.section-eyebrow) {
+    color: var(--gold);
+  }
+
+  .shabbat h2 {
+    color: var(--paper);
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    margin-bottom: 1.2rem;
+  }
+
+  .shabbat-lead {
+    font-size: 1.1rem;
+    color: rgba(250, 247, 242, 0.86);
+    line-height: 1.75;
+    margin-bottom: 1.5rem;
+  }
+
+  .shabbat-meta {
+    list-style: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .shabbat-meta li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-block: 0.5rem;
+    color: rgba(250, 247, 242, 0.92);
+  }
+
+  .shabbat-meta li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex: 0 0 7px;
+  }
+
+  .urgency {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    background: rgba(164, 69, 61, 0.2);
+    border: 1px solid var(--rose);
+    color: var(--gold-soft);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .urgency::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--rose);
+    border-radius: 50%;
+  }
+
+  .registration-card {
+    background: var(--paper);
+    color: var(--ink);
+    padding: clamp(1.6rem, 4vw, 2.5rem);
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    border-top: 4px solid var(--gold);
+  }
+
+  .registration-kicker {
+    display: block;
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 0.7rem;
+  }
+
+  .registration-card h3 {
+    font-size: clamp(1.55rem, 3vw, 2rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .registration-card p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 1.2rem;
+  }
+
+  .registration-actions {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .registration-actions .btn {
+    width: 100%;
+  }
+
+  .registration-note {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    text-align: center;
+  }
+</style>

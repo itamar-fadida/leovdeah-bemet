@@ -1,0 +1,222 @@
+---
+import { haskama } from '../data/content';
+import { X } from 'lucide-react';
+---
+
+<section class="haskama">
+  <div class="container">
+    <div class="haskama-inner reveal">
+      <div class="haskama-copy">
+        <div class="haskama-mark">״</div>
+        <blockquote>{haskama.text}</blockquote>
+        <cite>
+          <button type="button" class="haskama-author-open" id="open-haskama-modal">{haskama.author}</button>
+          {haskama.authorRole}
+        </cite>
+      </div>
+
+      <button type="button" class="haskama-scan" id="open-haskama-scan">
+        <img src={haskama.image} alt="סריקת מכתב הברכה מאת הרב יעקב שפירא" loading="lazy" />
+        <span>לפתיחת המכתב המלא</span>
+      </button>
+
+      <dialog class="haskama-modal" id="haskama-modal" aria-labelledby="haskama-modal-title">
+        <div class="haskama-modal-header">
+          <h3 id="haskama-modal-title">מכתב הברכה מאת הרב יעקב שפירא שליט"א</h3>
+          <button type="button" class="haskama-modal-close" aria-label="סגירת מכתב הברכה">
+            <X size={22} strokeWidth={2.1} aria-hidden="true" />
+          </button>
+        </div>
+        <div class="haskama-modal-body">
+          <img src={haskama.image} alt="מכתב הברכה המלא מאת הרב יעקב שפירא" loading="lazy" />
+        </div>
+      </dialog>
+    </div>
+  </div>
+</section>
+
+<script>
+  const haskamaModal = document.getElementById('haskama-modal') as HTMLDialogElement | null;
+  const haskamaOpeners = [
+    document.getElementById('open-haskama-modal'),
+    document.getElementById('open-haskama-scan'),
+  ];
+  const haskamaClose = haskamaModal?.querySelector('.haskama-modal-close');
+
+  haskamaOpeners.forEach((opener) => {
+    opener?.addEventListener('click', () => {
+      if (!haskamaModal) return;
+      if (typeof haskamaModal.showModal === 'function') {
+        haskamaModal.showModal();
+      } else {
+        haskamaModal.setAttribute('open', '');
+      }
+    });
+  });
+
+  haskamaClose?.addEventListener('click', () => haskamaModal?.close());
+
+  haskamaModal?.addEventListener('click', (event) => {
+    if (event.target !== haskamaModal) return;
+    haskamaModal.close();
+  });
+</script>
+
+<style>
+  .haskama {
+    background: var(--navy-deep);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .haskama-inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 860px) {
+    .haskama-inner {
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 3.5rem;
+    }
+  }
+
+  .haskama-copy {
+    max-width: 760px;
+  }
+
+  .haskama-mark {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 1rem;
+    opacity: 0.75;
+  }
+
+  .haskama blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    line-height: 1.5;
+    margin-bottom: 2rem;
+    font-weight: 400;
+  }
+
+  .haskama cite {
+    display: block;
+    font-style: normal;
+    color: var(--gold-soft);
+    font-size: 1rem;
+  }
+
+  .haskama-author-open {
+    font-family: var(--font-display);
+    display: block;
+    width: fit-content;
+    margin: 0 0 0.3rem auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gold);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .haskama-scan {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .haskama-scan img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+    border: 1px solid rgba(250, 247, 242, 0.22);
+    box-shadow: var(--shadow-lg);
+    background: white;
+  }
+
+  .haskama-scan span {
+    display: block;
+    margin-top: 0.7rem;
+    color: var(--gold-soft);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .haskama-modal {
+    position: fixed;
+    inset: 0;
+    width: min(94vw, 900px);
+    max-height: 92svh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .haskama-modal::backdrop {
+    background: rgba(20, 40, 73, 0.72);
+    backdrop-filter: blur(3px);
+  }
+
+  .haskama-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .haskama-modal-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .haskama-modal-close {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: white;
+    color: var(--navy-deep);
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+
+  .haskama-modal-body {
+    max-height: calc(92svh - 70px);
+    overflow: auto;
+    padding: 1rem;
+  }
+
+  .haskama-modal-body img {
+    width: min(100%, 760px);
+    margin: 0 auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: white;
+  }
+</style>

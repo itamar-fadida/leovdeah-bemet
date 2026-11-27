@@ -1,0 +1,167 @@
+---
+import { gallery, yeshiva } from '../data/content';
+import { MessageCircle } from 'lucide-react';
+
+const poster = gallery.items.find((item) => item.src === '/yeshiva_poster.jpg');
+const galleryItems = gallery.items.filter((item) => item.src !== '/yeshiva_poster.jpg');
+const posterPath = poster?.src ?? '/yeshiva_poster.jpg';
+const posterUrl = new URL(posterPath, yeshiva.domain).toString();
+const siteUrl = yeshiva.domain;
+const posterShareText = `ישיבה גבוהה "לעבדך באמת" - פרטים והרשמה: ${siteUrl}\nפוסטר: ${posterUrl}`;
+const whatsappPosterShareUrl = `https://wa.me/?text=${encodeURIComponent(posterShareText)}`;
+---
+
+<section class="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{gallery.eyebrow}</span>
+      <h2>{gallery.title}</h2>
+      <div class="divider"></div>
+    </div>
+
+    {poster && (
+      <article class="poster-feature reveal">
+        <div class="poster-copy">
+          <span class="poster-kicker">הודעה להפצה</span>
+          <h3>{poster.alt}</h3>
+          <p>אפשר לשתף את ההודעה יחד עם קישור לאתר ההרשמה.</p>
+          <a
+            href={whatsappPosterShareUrl}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+            data-poster-share
+            data-poster-path={posterPath}
+            data-site-url={siteUrl}
+          >
+            <MessageCircle size={20} strokeWidth={2.1} aria-hidden="true" />
+            <span>שיתוף בוואטסאפ</span>
+          </a>
+        </div>
+        <img src={poster.src} alt={poster.alt} loading="lazy" class="poster-img" />
+      </article>
+    )}
+
+    <div class="gallery-grid reveal">
+      {galleryItems.map((item) => (
+        item.src ? (
+          <img src={item.src} alt={item.alt} loading="lazy" class="gallery-img" />
+        ) : (
+          <div class="gallery-item">{item.alt}</div>
+        )
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const posterShareButton = document.querySelector('[data-poster-share]') as HTMLAnchorElement | null;
+
+  posterShareButton?.addEventListener('click', async (event) => {
+    const posterPath = posterShareButton.dataset.posterPath;
+    const siteUrl = posterShareButton.dataset.siteUrl;
+
+    if (!posterPath || !siteUrl || !('share' in navigator) || !('canShare' in navigator)) return;
+
+    try {
+      const response = await fetch(posterPath);
+      const blob = await response.blob();
+      const file = new File([blob], 'yeshiva-leavdecha-poster.jpg', { type: blob.type || 'image/jpeg' });
+      const shareData = {
+        title: 'ישיבה גבוהה לעבדך באמת',
+        text: `פרטים והרשמה: ${siteUrl}`,
+        url: siteUrl,
+        files: [file],
+      };
+
+      if (!navigator.canShare(shareData)) return;
+
+      event.preventDefault();
+      await navigator.share(shareData);
+    } catch {
+      // Fall back to the WhatsApp text link when native file sharing is unavailable.
+    }
+  });
+</script>
+
+<style>
+  .gallery {
+    background: var(--paper);
+  }
+  .poster-feature {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: clamp(1rem, 3vw, 1.35rem);
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+  .poster-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .poster-kicker {
+    color: var(--gold);
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .poster-copy h3 {
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    margin: 0;
+  }
+  .poster-copy p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin: 0 0 0.4rem;
+  }
+  .poster-img {
+    width: 100%;
+    max-height: 680px;
+    object-fit: contain;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+  @media (min-width: 860px) {
+    .poster-feature {
+      grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.15fr);
+      gap: 2rem;
+    }
+    .poster-img {
+      justify-self: center;
+    }
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+  @media (min-width: 720px) {
+    .gallery-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .gallery-item,
+  .gallery-img {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--paper-warm), var(--border));
+    border-radius: 8px;
+    overflow: hidden;
+    object-fit: cover;
+    width: 100%;
+  }
+  .gallery-item {
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 1rem;
+  }
+</style>

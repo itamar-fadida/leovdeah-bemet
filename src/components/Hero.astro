@@ -1,0 +1,247 @@
+---
+import { hero, registrationUrl, shabbat, yeshiva } from '../data/content';
+import { ArrowLeft, CalendarDays, MessageCircle } from 'lucide-react';
+---
+
+<section class="hero" id="hero" style={`--hero-bg: url('${hero.backgroundImage}')`}>
+  <div class="container hero-inner">
+    <div class="hero-content reveal">
+      <div class="brand-lockup">
+        <img src="/yeshiva_favicon.webp" alt="" width="64" height="64" />
+        <span>{hero.eyebrow}</span>
+      </div>
+
+      <h1>
+        {hero.titleStart} <span>{hero.titleAccent}</span>
+        <br />{hero.titleEnd}
+      </h1>
+
+      <p class="hero-sub">{hero.subtitle}</p>
+
+      <a href="#shabbat" class="shabbat-announcement" aria-label={`${shabbat.eyebrow} — ${shabbat.title}`}>
+        <CalendarDays size={24} strokeWidth={2} aria-hidden="true" />
+        <span>
+          <strong>{shabbat.eyebrow}</strong>
+          <small>{shabbat.title}</small>
+        </span>
+        <ArrowLeft size={20} strokeWidth={2.2} aria-hidden="true" />
+      </a>
+
+      <div class="hero-meta" aria-label="פרטי הישיבה">
+        <div>
+          <span>ראש הישיבה</span>
+          <strong>{yeshiva.roshYeshiva}</strong>
+        </div>
+        <div>
+          <span>מיקום</span>
+          <strong>{yeshiva.location}</strong>
+        </div>
+        <div>
+          <span>פתיחה</span>
+          <strong>{yeshiva.founded}</strong>
+        </div>
+      </div>
+
+      <div class="hero-ctas">
+        <a href={registrationUrl} target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+          <span>להרשמה ולפרטים</span>
+          <ArrowLeft size={20} strokeWidth={2.2} aria-hidden="true" />
+        </a>
+        <a href="#contact" class="btn btn-secondary btn-lg">
+          <MessageCircle size={20} strokeWidth={2.1} aria-hidden="true" />
+          <span>יצירת קשר</span>
+        </a>
+      </div>
+
+      {/*
+      <p class="hero-trust">{hero.trustLine}</p>
+      */}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(760px, calc(100svh - 4rem));
+    display: grid;
+    align-items: center;
+    padding-block: clamp(4rem, 9vw, 7rem);
+    overflow: hidden;
+    background-image:
+      linear-gradient(90deg, rgba(12, 25, 45, 0.86) 0%, rgba(12, 25, 45, 0.72) 42%, rgba(12, 25, 45, 0.3) 100%),
+      var(--hero-bg);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 90px;
+    background: linear-gradient(to bottom, transparent, var(--paper));
+    z-index: -1;
+  }
+
+  .hero-inner {
+    width: 100%;
+  }
+
+  .hero-content {
+    max-width: 760px;
+    color: white;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+    color: var(--gold-soft);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .brand-lockup img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 10px;
+    padding: 5px;
+  }
+
+  .hero h1 {
+    color: white;
+    font-size: clamp(2.25rem, 6vw, 4.65rem);
+    line-height: 1.08;
+    margin-bottom: 1.35rem;
+    text-wrap: balance;
+  }
+
+  .hero h1 span {
+    color: var(--gold-soft);
+  }
+
+  .hero-sub {
+    max-width: 42rem;
+    font-size: clamp(1.05rem, 2vw, 1.28rem);
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.75;
+    margin-bottom: 1.8rem;
+  }
+
+  .shabbat-announcement {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    max-width: 100%;
+    margin-bottom: 1.5rem;
+    padding: 0.85rem 1rem;
+    color: white;
+    background: rgba(184, 137, 61, 0.2);
+    border: 1px solid rgba(232, 207, 158, 0.75);
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .shabbat-announcement:hover {
+    background: rgba(184, 137, 61, 0.32);
+    transform: translateY(-1px);
+  }
+
+  .shabbat-announcement > span {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .shabbat-announcement strong,
+  .shabbat-announcement small {
+    color: inherit;
+  }
+
+  .shabbat-announcement strong {
+    font-size: 1rem;
+  }
+
+  .shabbat-announcement small {
+    font-size: 0.9rem;
+  }
+
+  .hero-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 660px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-meta div {
+    border-right: 2px solid var(--gold);
+    padding: 0.5rem 0.85rem 0.5rem 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px 0 0 8px;
+  }
+
+  .hero-meta span,
+  .hero-meta strong {
+    display: block;
+  }
+
+  .hero-meta span {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.78rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .hero-meta strong {
+    color: white;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hero .btn-secondary {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .hero .btn-secondary:hover {
+    background: white;
+    color: var(--navy-deep);
+  }
+
+  .hero-trust {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 719px) {
+    .hero {
+      min-height: auto;
+      background-image:
+        linear-gradient(180deg, rgba(12, 25, 45, 0.88), rgba(12, 25, 45, 0.76)),
+        var(--hero-bg);
+      background-position: center;
+    }
+
+    .hero-meta {
+      grid-template-columns: 1fr;
+    }
+
+    .hero .btn {
+      width: 100%;
+    }
+  }
+</style>

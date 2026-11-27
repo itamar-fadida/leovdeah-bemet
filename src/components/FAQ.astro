@@ -1,0 +1,82 @@
+---
+import { faq } from '../data/content';
+---
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{faq.eyebrow}</span>
+      <h2>{faq.title}</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="faq-list reveal">
+      {faq.items.map((item) => (
+        <details class="faq-item">
+          <summary>
+            <span>{item.q}</span>
+            <span class="faq-toggle">+</span>
+          </summary>
+          <div class="faq-body">{item.a}</div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: var(--paper);
+  }
+  .faq-list {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  details.faq-item {
+    border-bottom: 1px solid var(--border);
+    padding-block: 1.4rem;
+  }
+  details.faq-item summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--navy-deep);
+    transition: color 0.2s;
+  }
+  details.faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  details.faq-item summary:hover {
+    color: var(--navy);
+  }
+  .faq-toggle {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--navy);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.2s;
+    color: var(--navy);
+    font-weight: 400;
+    font-size: 1rem;
+  }
+  details[open] .faq-toggle {
+    background: var(--navy);
+    color: var(--paper);
+    transform: rotate(45deg);
+  }
+  details.faq-item .faq-body {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+</style>

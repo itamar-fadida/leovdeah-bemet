@@ -1,0 +1,43 @@
+---
+import { invitation, registrationUrl } from '../data/content';
+import { ArrowLeft } from 'lucide-react';
+---
+
+
+<style>
+  .invitation {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    background-color: var(--paper-dark);
+  }
+
+  .invitation-content {
+    text-align: center;
+  }
+
+  .section-title {
+    margin-bottom: 2.5rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--navy-deep);
+  }
+
+  .invitation-image-wrapper {
+    max-width: 900px;
+    margin-inline: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    margin-bottom: 2.5rem;
+  }
+
+  .invitation-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .invitation-cta {
+    display: flex;
+    justify-content: center;
+  }
+</style>

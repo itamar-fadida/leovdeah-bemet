@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import { yeshiva, faq, shabbat } from '../data/content';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = `${yeshiva.fullName} בישוב נריה | בראשות ${yeshiva.roshYeshiva}`,
+  description = `ישיבה גבוהה תורנית-לאומית חדשה בישוב נריה, לאור משנת מרן הראי"ה קוק זצ"ל. פתיחה ${yeshiva.founded}. בוגרי ישיבות תורניות מוזמנים לשבת גיבוש.`,
+  ogImage = '/og.jpg',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site).toString();
+
+// JSON-LD: EducationalOrganization
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: yeshiva.fullName,
+  alternateName: yeshiva.nameEn,
+  url: yeshiva.domain,
+  logo: `${yeshiva.domain}/yeshiva_favicon.webp`,
+  image: `${yeshiva.domain}${ogImage}`,
+  foundingDate: yeshiva.foundedISO,
+  founder: { '@type': 'Person', name: yeshiva.roshYeshiva },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: yeshiva.location,
+    addressRegion: yeshiva.region,
+    addressCountry: 'IL',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: yeshiva.phoneInternational,
+    email: yeshiva.email,
+    contactType: 'admissions',
+  },
+};
+
+// JSON-LD: FAQPage
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const schemas = [orgSchema, faqSchema];
+
+if (shabbat.dateISO) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: 'שבת היכרות — ישיבת לעבדך באמת',
+    startDate: shabbat.dateISO,
+    location: {
+      '@type': 'Place',
+      name: yeshiva.fullName,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: yeshiva.location,
+        addressCountry: 'IL',
+      },
+    },
+    organizer: { '@type': 'Organization', name: yeshiva.fullName },
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: 'https://schema.org/EventScheduled',
+  });
+}
+---
+
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#1e3a5f" />
+    <meta name="format-detection" content="telephone=yes" />
+
+    <!-- Primary Meta -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={yeshiva.fullName} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="he_IL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={canonicalURL} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/webp" href="/yeshiva_favicon.webp" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD -->
+    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      );
+      reveals.forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>

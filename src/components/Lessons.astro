@@ -1,0 +1,103 @@
+---
+import { lessons } from '../data/content';
+---
+
+<section class="lessons" id="lessons">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{lessons.eyebrow}</span>
+      <h2>{lessons.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{lessons.lead}</p>
+    </div>
+
+    <div class="lessons-grid">
+      {lessons.items.map((lesson) => (
+        <article class="lesson-card reveal">
+          <div class="lesson-frame">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${lesson.youtubeId}`}
+              title={lesson.title}
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              referrerpolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+          <div class="lesson-copy">
+            <span>{lesson.meta}</span>
+            <h3>{lesson.title}</h3>
+            <a href={lesson.url} target="_blank" rel="noopener">פתיחה ביוטיוב</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lessons {
+    background: var(--paper);
+  }
+
+  .lessons-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  @media (min-width: 860px) {
+    .lessons-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .lesson-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .lesson-frame {
+    aspect-ratio: 16 / 9;
+    background: var(--navy-deep);
+  }
+
+  .lesson-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .lesson-copy {
+    padding: 1.1rem 1.2rem 1.25rem;
+  }
+
+  .lesson-copy span {
+    display: block;
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .lesson-copy h3 {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    margin-bottom: 0.7rem;
+    color: var(--navy-deep);
+  }
+
+  .lesson-copy a {
+    color: var(--navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .lesson-copy a:hover {
+    text-decoration: underline;
+  }
+</style>

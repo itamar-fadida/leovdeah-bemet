@@ -1,0 +1,103 @@
+---
+import { video } from '../data/content';
+import { Play } from 'lucide-react';
+---
+
+<section class="video-section" id="video">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{video.eyebrow}</span>
+      <h2>{video.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{video.lead}</p>
+    </div>
+
+    <div class="video-wrapper reveal">
+      <button class="video-placeholder" id="video-placeholder" data-video-id={video.youtubeId} type="button">
+        <span class="video-placeholder-inner">
+          <span class="video-play-btn">
+            <Play size={34} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+          </span>
+          <span class="video-placeholder-text">לחץ לצפייה בסרטון</span>
+        </span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Click-to-load YouTube embed (better performance, no tracking until clicked)
+  const placeholder = document.getElementById('video-placeholder');
+  placeholder?.addEventListener('click', () => {
+    const videoId = placeholder.getAttribute('data-video-id');
+    if (!videoId) {
+      return;
+    }
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+    iframe.title = 'הרב שי הירש';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.border = '0';
+    placeholder.replaceWith(iframe);
+  });
+</script>
+
+<style>
+  .video-section {
+    background: var(--paper);
+  }
+  .video-wrapper {
+    max-width: 920px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    background: var(--navy-deep);
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+  }
+  .video-placeholder {
+    border: 0;
+    font: inherit;
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--navy-deep), var(--navy));
+    color: var(--paper);
+    cursor: pointer;
+    text-align: center;
+    padding: 2rem;
+  }
+  .video-play-btn {
+    width: 80px;
+    height: 80px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 24px rgba(184, 137, 61, 0.4);
+    transition: transform 0.2s;
+  }
+  .video-placeholder:hover .video-play-btn {
+    transform: scale(1.08);
+  }
+  .video-play-btn :global(svg) {
+    width: 32px;
+    height: 32px;
+    color: var(--navy-deep);
+    margin-right: -4px;
+  }
+  .video-placeholder-text {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+  .video-placeholder-inner {
+    display: block;
+  }
+</style>

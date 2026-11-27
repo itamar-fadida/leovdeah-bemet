@@ -1,0 +1,125 @@
+---
+import { books } from '../data/content';
+---
+
+<section class="books">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{books.eyebrow}</span>
+      <h2>{books.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{books.lead}</p>
+    </div>
+
+    <div class="books-grid reveal">
+      {books.items.map((book) => (
+        <div class={`book${book.image ? ' with-image' : ''}`}>
+          {book.image && <img src={book.image} alt={`כריכת הספר ${book.title}`} loading="lazy" />}
+          <div class="book-copy">
+            <div class="book-title">{book.title}</div>
+            <div class="book-meta">{book.meta}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .books {
+    background: var(--paper-warm);
+  }
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  @media (min-width: 720px) {
+    .books-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 960px) {
+    .books-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .book {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    border-radius: 4px 8px 8px 4px;
+    box-shadow:
+      0 1px 0 var(--gold) inset,
+      0 -1px 0 var(--gold) inset,
+      4px 0 0 var(--gold) inset,
+      var(--shadow);
+    padding: 1.25rem 1rem 1rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--gold);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .book::before {
+    content: '';
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    right: 8px;
+    width: 1px;
+    background: rgba(184, 137, 61, 0.3);
+  }
+  .book.with-image {
+    aspect-ratio: auto;
+    min-height: 260px;
+    padding: 0.7rem;
+    background: white;
+  }
+  .book.with-image::before {
+    display: none;
+  }
+  .book.with-image img {
+    position: static;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: white;
+    border-radius: 4px;
+  }
+  .book-copy {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+  }
+  .book.with-image .book-copy {
+    flex: 0 0 auto;
+    justify-content: start;
+    min-height: 0;
+    padding: 0.75rem 0.2rem 0.1rem;
+    background: transparent;
+    color: var(--navy-deep);
+  }
+  .book-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.2;
+  }
+  .book-meta {
+    font-size: 0.75rem;
+    color: var(--gold-soft);
+    letter-spacing: 0;
+  }
+  .book.with-image .book-title {
+    color: var(--navy-deep);
+  }
+  .book.with-image .book-meta {
+    color: var(--muted);
+  }
+</style>

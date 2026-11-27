@@ -1,0 +1,97 @@
+---
+import { rabbis } from '../data/content';
+---
+
+<section class="rabbis" id="rabbis">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{rabbis.eyebrow}</span>
+      <h2>{rabbis.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{rabbis.lead}</p>
+    </div>
+
+    <div class="rabbis-grid">
+      {rabbis.items.map((rabbi) => (
+        <div class="rabbi-card reveal">
+          <div class="rabbi-photo">
+            {rabbi.image ? (
+              <img src={rabbi.image} alt={`תמונה של ${rabbi.name}`} loading="lazy" />
+            ) : (
+              rabbi.initials
+            )}
+          </div>
+          <h3>{rabbi.name}</h3>
+          <div class="rabbi-role">{rabbi.role}</div>
+          <p>{rabbi.body}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .rabbis {
+    background: var(--paper-warm);
+  }
+  .rabbis-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width: 720px) {
+    .rabbis-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1000px) {
+    .rabbis-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .rabbi-card {
+    background: var(--paper);
+    padding: 2rem 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .rabbi-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--navy-deep));
+    margin: 0 auto 1.2rem;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    border: 3px solid var(--gold-soft);
+    overflow: hidden;
+  }
+  .rabbi-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+  }
+  .rabbi-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+  .rabbi-role {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .rabbi-card p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+</style>

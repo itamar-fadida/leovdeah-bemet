@@ -1,0 +1,22 @@
+{
+  "name": "yeshivat-leavdecha",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Landing page for Yeshivat Le'Avdecha Be'Emet",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "deploy": "powershell -ExecutionPolicy Bypass -File ./deploy-vercel.ps1",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/react": "^5.0.5",
+    "@astrojs/sitemap": "^3.2.0",
+    "astro": "^5.1.0",
+    "lucide-react": "^1.16.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  }
+}

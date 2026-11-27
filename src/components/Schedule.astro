@@ -1,0 +1,183 @@
+---
+import { schedule } from '../data/content';
+import { CalendarDays, X } from 'lucide-react';
+---
+
+<section class="schedule" id="schedule">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">{schedule.eyebrow}</span>
+      <h2>{schedule.title}</h2>
+      <div class="divider"></div>
+      <p class="section-lead">{schedule.lead}</p>
+    </div>
+
+    <ol class="schedule-list reveal">
+      {schedule.items.map((item) => (
+        <li class={`schedule-item${item.featured ? ' featured' : ''}`}>
+          <div class="schedule-time" set:html={item.time.replace('\n', '<br/>')} />
+          <div class="schedule-body">
+            <h4>{item.title}</h4>
+            {item.body && <p>{item.body}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="schedule-actions reveal">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        id="open-schedule-modal"
+        aria-haspopup="dialog"
+        aria-controls="schedule-modal"
+      >
+        <CalendarDays size={20} strokeWidth={2} aria-hidden="true" />
+        צפייה בלוח הזמנים המלא
+      </button>
+    </div>
+
+    <dialog class="schedule-modal" id="schedule-modal" aria-labelledby="schedule-modal-title">
+      <div class="schedule-modal-header">
+        <h3 id="schedule-modal-title">לוח הזמנים המלא</h3>
+        <button type="button" class="schedule-modal-close" aria-label="סגירת לוח הזמנים">
+          <X size={22} strokeWidth={2.1} aria-hidden="true" />
+        </button>
+      </div>
+      <div class="schedule-modal-body">
+        <img src="/luz.jpg" alt="לוח הזמנים המלא לתלמידי הישיבה" loading="lazy" />
+      </div>
+    </dialog>
+  </div>
+</section>
+
+<script>
+  const scheduleModal = document.getElementById('schedule-modal') as HTMLDialogElement | null;
+  const openScheduleModal = document.getElementById('open-schedule-modal');
+  const closeScheduleModal = scheduleModal?.querySelector('.schedule-modal-close');
+
+  openScheduleModal?.addEventListener('click', () => {
+    if (!scheduleModal) return;
+    if (typeof scheduleModal.showModal === 'function') {
+      scheduleModal.showModal();
+    } else {
+      scheduleModal.setAttribute('open', '');
+    }
+  });
+
+  closeScheduleModal?.addEventListener('click', () => scheduleModal?.close());
+
+  scheduleModal?.addEventListener('click', (event) => {
+    if (event.target !== scheduleModal) return;
+    scheduleModal.close();
+  });
+</script>
+
+<style>
+  .schedule {
+    background: var(--paper);
+  }
+  .schedule-list {
+    max-width: 740px;
+    margin: 0 auto;
+    list-style: none;
+    counter-reset: time;
+  }
+  .schedule-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 1.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .schedule-item:last-child {
+    border-bottom: 0;
+  }
+  .schedule-time {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 1.05rem;
+    direction: ltr;
+    text-align: end;
+  }
+  .schedule-body h4 {
+    font-size: 1.05rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .schedule-body p {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .schedule-item.featured .schedule-time {
+    color: var(--gold);
+  }
+  .schedule-item.featured .schedule-body h4 {
+    color: var(--navy-deep);
+  }
+  .schedule-actions {
+    margin-top: 2rem;
+    text-align: center;
+  }
+  .schedule-modal {
+    position: fixed;
+    inset: 0;
+    width: min(94vw, 980px);
+    max-height: 92svh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+  .schedule-modal::backdrop {
+    background: rgba(20, 40, 73, 0.72);
+    backdrop-filter: blur(3px);
+  }
+  .schedule-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+  }
+  .schedule-modal-header h3 {
+    font-size: 1.2rem;
+  }
+  .schedule-modal-close {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: white;
+    color: var(--navy-deep);
+    cursor: pointer;
+    font-size: 1.55rem;
+    line-height: 1;
+  }
+  .schedule-modal-body {
+    max-height: calc(92svh - 70px);
+    overflow: auto;
+    padding: 1rem;
+  }
+  .schedule-modal-body img {
+    width: min(100%, 860px);
+    margin: 0 auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: white;
+  }
+</style>
