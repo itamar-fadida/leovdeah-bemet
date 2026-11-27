@@ -30,18 +30,23 @@ import { books } from '../data/content';
     background: var(--paper-warm);
   }
   .books-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 1.2rem;
   }
+  .book {
+    flex: 0 0 calc((100% - 1.2rem) / 2);
+    min-width: 0;
+  }
   @media (min-width: 720px) {
-    .books-grid {
-      grid-template-columns: repeat(3, 1fr);
+    .book {
+      flex-basis: calc((100% - 2.4rem) / 3);
     }
   }
   @media (min-width: 960px) {
-    .books-grid {
-      grid-template-columns: repeat(5, 1fr);
+    .book {
+      flex-basis: calc((100% - 4.8rem) / 5);
     }
   }
   .book {

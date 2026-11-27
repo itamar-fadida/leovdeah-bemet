@@ -1,3 +1,5 @@
+import { nextShabbatEvent } from '../config/events';
+
 /**
  * Single source of truth for all content on the page.
  * Edit values here to update the site — no need to touch components.
@@ -206,15 +208,10 @@ export const faq = {
 
 // Shabbat Gibush (registration CTA)
 export const shabbat = {
-  eyebrow: 'שבת גיבוש והיכרות',
-  title: 'פרשת וארא, א׳ שבט',
-  lead: 'בוא להכיר את הישיבה, את בית המדרש ואת הצוות, ולחוות שבת של לימוד, תפילה והיכרות אישית.',
+  ...nextShabbatEvent,
   details: [
 
   ],
-  dateText: 'שבת פרשת וארא · א׳ שבט תשפ״ז · 9 בינואר 2027',
-  dateISO: '2027-01-09',
-  urgencyText: 'מספר המקומות מוגבל — מומלץ להירשם מראש',
   primaryCta: 'לפתיחת טופס הרשמה',
   secondaryCta: 'שאלה קצרה בוואטסאפ',
 };
