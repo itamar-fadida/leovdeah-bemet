@@ -13,6 +13,7 @@ import { X } from 'lucide-react';
           <button type="button" class="haskama-author-open" id="open-haskama-modal">{haskama.author}</button>
           {haskama.authorRole}
         </cite>
+        <p class="haskama-context">{haskama.context}</p>
       </div>
 
       <button type="button" class="haskama-scan" id="open-haskama-scan">
@@ -110,6 +111,11 @@ import { X } from 'lucide-react';
     font-style: normal;
     color: var(--gold-soft);
     font-size: 1rem;
+  }
+
+  .haskama-context {
+    margin-top: 0.65rem;
+    color: var(--paper);
   }
 
   .haskama-author-open {
