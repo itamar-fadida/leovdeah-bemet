@@ -16,6 +16,15 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site).toString();
+const siteName = `ישיבת ${yeshiva.name}`;
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: siteName,
+  alternateName: yeshiva.fullName,
+  url: new URL('/', Astro.site).href,
+};
 
 // JSON-LD: EducationalOrganization
 const orgSchema = {
@@ -95,6 +104,7 @@ const schemas = shabbat.dateISO ? [orgSchema, faqSchema, shabbatSchema] : [orgSc
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="he_IL" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -121,6 +131,9 @@ const schemas = shabbat.dateISO ? [orgSchema, faqSchema, shabbatSchema] : [orgSc
     />
 
     <!-- Schema.org JSON-LD -->
+    {canonicalURL.pathname === '/' && (
+      <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+    )}
     {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
   </head>
   <body>
