@@ -53,28 +53,29 @@ const faqSchema = {
   })),
 };
 
-const schemas = [orgSchema, faqSchema];
-
-if (shabbat.dateISO) {
-  schemas.push({
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: 'שבת היכרות — ישיבת לעבדך באמת',
-    startDate: shabbat.dateISO,
-    location: {
-      '@type': 'Place',
-      name: yeshiva.fullName,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: yeshiva.location,
-        addressCountry: 'IL',
-      },
+const shabbatSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: 'שבת היכרות — ישיבת לעבדך באמת',
+  description: shabbat.lead,
+  startDate: shabbat.dateISO,
+  endDate: shabbat.endDateISO,
+  image: [new URL(shabbat.image, Astro.site).href],
+  location: {
+    '@type': 'Place',
+    name: yeshiva.fullName,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: yeshiva.location,
+      addressCountry: 'IL',
     },
-    organizer: { '@type': 'Organization', name: yeshiva.fullName },
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    eventStatus: 'https://schema.org/EventScheduled',
-  });
-}
+  },
+  organizer: { '@type': 'Organization', name: yeshiva.fullName, url: yeshiva.domain },
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+};
+
+const schemas = shabbat.dateISO ? [orgSchema, faqSchema, shabbatSchema] : [orgSchema, faqSchema];
 ---
 
 <!doctype html>
