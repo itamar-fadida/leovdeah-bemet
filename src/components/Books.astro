@@ -1,5 +1,6 @@
 ---
 import { books } from '../data/content';
+import { emunahProgram } from '../data/emunah';
 ---
 
 <section class="books">
@@ -18,6 +19,9 @@ import { books } from '../data/content';
           <div class="book-copy">
             <div class="book-title">{book.title}</div>
             <div class="book-meta">{book.meta}</div>
+            {book.title === emunahProgram.book && (
+              <a class="book-resource" href={emunahProgram.url}>לתכנית בניין אמונה מתוך הספר</a>
+            )}
           </div>
         </div>
       ))}
@@ -126,5 +130,12 @@ import { books } from '../data/content';
   }
   .book.with-image .book-meta {
     color: var(--muted);
+  }
+  .book-resource {
+    margin-top: 0.5rem;
+    color: var(--navy);
+    font-size: 0.875rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 </style>

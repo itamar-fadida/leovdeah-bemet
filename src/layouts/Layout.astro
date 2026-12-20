@@ -17,6 +17,7 @@ const {
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site).toString();
 const siteName = `ישיבת ${yeshiva.name}`;
+const isHomepage = canonicalURL.pathname === '/';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -84,7 +85,9 @@ const shabbatSchema = {
   eventStatus: 'https://schema.org/EventScheduled',
 };
 
-const schemas = shabbat.dateISO ? [orgSchema, faqSchema, shabbatSchema] : [orgSchema, faqSchema];
+const homepageSchemas = shabbat.dateISO
+  ? [websiteSchema, orgSchema, faqSchema, shabbatSchema]
+  : [websiteSchema, orgSchema, faqSchema];
 ---
 
 <!doctype html>
@@ -131,10 +134,9 @@ const schemas = shabbat.dateISO ? [orgSchema, faqSchema, shabbatSchema] : [orgSc
     />
 
     <!-- Schema.org JSON-LD -->
-    {canonicalURL.pathname === '/' && (
-      <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    )}
-    {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+    {isHomepage && homepageSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
   </head>
   <body>
     <slot />

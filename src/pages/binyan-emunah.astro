@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { yeshiva } from '../data/content';
+import { emunahProgram } from '../data/emunah';
+---
+
+<Layout
+  title={`${emunahProgram.title} | הרב שי הירש, שירת רש`}
+  description={emunahProgram.description}
+>
+  <main class="container emunah-page">
+    <a class="back-link" href="/#schedule">חזרה לסדר היום בישיבה</a>
+
+    <article>
+      <header>
+        <h1>{emunahProgram.title}</h1>
+        <p class="byline">{yeshiva.roshYeshiva} · מתוך הספר ״{emunahProgram.book}״</p>
+        <p class="intro">לימוד אמונה מסודר ושיטתי לאור דרכו של מרן הראי״ה קוק</p>
+        <a class="btn btn-primary" href={emunahProgram.pdf}>לקריאת המאמר המלא (PDF)</a>
+      </header>
+
+      <h2>למי נועדה התכנית?</h2>
+      <p>
+        הרב שי הירש מציע לבני ישיבות, ובפרט למי שנמצאים בראשית דרכם, סדר ללימוד אמונה ומחשבת ישראל.
+        המטרה היא להקנות תשתית רחבה באמונה ולעזור לכל לומד להכיר את הספרים והדרכים שבהם יוכל להעמיק לפי נטייתו.
+      </p>
+
+      <h2>מה לומדים?</h2>
+      <ul>
+        <li><strong>ספרי יסוד באמונה ובמוסר</strong> ובהם ספר הכוזרי, אמונות ודעות, חובות הלבבות, מסילת ישרים וכתבי הרמב״ם.</li>
+        <li><strong>כתבי המהר״ל מפראג</strong> כמבוא לחשיבה אמונית וללימוד פנימיות התורה.</li>
+        <li><strong>כתבי הראי״ה קוק ותלמידיו</strong> ובהם אורות התורה, מוסר אביך ואיגרות הראי״ה.</li>
+      </ul>
+
+      <h2>איך בנוי הלימוד?</h2>
+      <p>
+        התכנית מציעה להתקדם מן הפשוט אל המורכב. בתחילת הדרך לומדים ספרים לפי סדרם כדי להכיר את מהלכם,
+        ובהמשך מרחיבים את הלימוד לפי נושאים. הרב מדגיש חזרה על הנלמד, לימוד עצמאי או בחברותא,
+        והיעזרות בשיעורים בספרי יסוד ובספרים מורכבים.
+      </p>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .emunah-page {
+    max-width: 780px;
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+  .back-link {
+    color: var(--navy);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  header {
+    margin-block: 1.5rem 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 7vw, 3.75rem);
+  }
+  .byline {
+    margin-block: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .intro {
+    margin-block: 1rem;
+    font-size: 1.2rem;
+  }
+  h2 {
+    margin-block: 1.75rem 0.5rem;
+    font-size: 1.65rem;
+  }
+  article ul {
+    padding-inline-start: 1.5rem;
+  }
+  article li + li {
+    margin-top: 0.5rem;
+  }
+</style>

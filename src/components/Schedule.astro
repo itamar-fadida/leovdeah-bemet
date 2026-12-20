@@ -1,5 +1,6 @@
 ---
 import { schedule } from '../data/content';
+import { emunahProgram } from '../data/emunah';
 import { CalendarDays, X } from 'lucide-react';
 ---
 
@@ -35,6 +36,12 @@ import { CalendarDays, X } from 'lucide-react';
         צפייה בלוח הזמנים המלא
       </button>
     </div>
+
+    <aside class="emunah-resource" aria-labelledby="schedule-emunah-title">
+      <h3 id="schedule-emunah-title">{emunahProgram.title}</h3>
+      <p>{emunahProgram.description}</p>
+      <a class="btn btn-secondary" href={emunahProgram.url}>לתכנית הלימוד ולמאמר המלא</a>
+    </aside>
 
     <dialog class="schedule-modal" id="schedule-modal" aria-labelledby="schedule-modal-title">
       <div class="schedule-modal-header">
@@ -75,6 +82,17 @@ import { CalendarDays, X } from 'lucide-react';
 <style>
   .schedule {
     background: var(--paper);
+  }
+  .emunah-resource {
+    max-width: 740px;
+    margin: 2rem auto 0;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .emunah-resource p {
+    margin-block: 0.5rem 1rem;
   }
   .schedule-list {
     max-width: 740px;
